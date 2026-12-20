@@ -1,0 +1,437 @@
+{
+  "info": {
+    "_postman_id": "144664db-7e73-4455-8687-7dd09b0434dc",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60870771",
+    "_collection_link": "https://go.postman.co/collection/60870771-144664db-7e73-4455-8687-7dd09b0434dc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Авторизоваться под Cотрудником 1.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "yura.torbunov+12142026_1@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Qwerty12345!",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/auth/access_token",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "auth",
+            "access_token"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Создать задачу. Ответственный по задаче: Сотрудник 2.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0td4}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"contentType\": \"Task\",\r\n    \"name\": \"Задача для сотрудника\",\r\n    \"responsible\": {\r\n        \"contentType\": \"Employee\",\r\n        \"id\": 1000005\r\n    },\r\n    \"isUrgent\": false,\r\n    \"isTemplate\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Написать описание задачи.",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0td4}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"statement\": \"Невероятно важная задача\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/1000041",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "1000041"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Авторизоваться под Сотрудником 2.",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "yura.torbunov+12142026_2@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Qwerty12345!",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/auth/access_token",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "auth",
+            "access_token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Принять задачу, поставленную Сотрудником 1.",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0p9p}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"action\": \"act_accept_task\",\r\n  \"checkTodos\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/1000041/doAction",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "1000041",
+            "doAction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Завершить поставленную задачу.",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0p9p}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"action\": \"act_done\",\r\n  \"checkTodos\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/1000041/doAction",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "1000041",
+            "doAction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Написать комментарий по задаче. Текст любой",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0p9p}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"contentType\": \"CommentCreateActionRequest\",\r\n  \"comment\": {\r\n    \"contentType\": \"Comment\",\r\n    \"content\": \"<p>Комментарий по задаче</p><br/>\",\r\n    \"attaches\": [],\r\n    \"workTime\": null,\r\n    \"workDate\": {\r\n      \"contentType\": \"DateTime\",\r\n      \"value\": \"2026-12-20T17:06:52.752Z\"\r\n    },\r\n    \"completed\": 0,\r\n    \"owner\": {\r\n      \"id\": \"1000005\",\r\n      \"contentType\": \"Employee\"\r\n    },\r\n    \"timeCreated\": {\r\n      \"contentType\": \"DateTime\",\r\n      \"value\": \"2026-12-20T17:07:07.827Z\"\r\n    }\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/1000041/comments",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "1000041",
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. Принять завершённую задачу",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0ht4}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"action\": \"act_accept_work\",\r\n  \"checkTodos\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/1000041/doAction",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "1000041",
+            "doAction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Удалить задачу",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0ht4}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://m59418782.megaplan.ru/api/v3/task/1000041",
+          "protocol": "https",
+          "host": [
+            "m59418782",
+            "megaplan",
+            "ru"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "task",
+            "1000041"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_0td4",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0p9p",
+      "secret": true
+    },
+    {
+      "key": "auth_secret_0ht4",
+      "secret": true
+    }
+  ]
+}
